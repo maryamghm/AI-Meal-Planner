@@ -12,14 +12,14 @@ public class GlobalExceptionHandler {
     public String handleEmailAlreadyTaken(EmailAlreadyTaken ex, Model model){
 
         model.addAttribute("errorMassage", ex.getMessage());
-        return "errors/404";
+        return "errors/emailAlreadyTaken";
     }
 
     @ExceptionHandler(PasswordInvalid.class)
     public String handlePasswordInvalid(PasswordInvalid ex, Model model ){
 
         model.addAttribute("errorMassage", ex.getMessage());
-        return "errors/404";
+        return "errors/passwordInvalid";
 
     }
 
@@ -27,7 +27,7 @@ public class GlobalExceptionHandler {
     public String handleVerificationTokenInvalid(VerificationTokenInvalid ex, Model model ){
 
         model.addAttribute("errorMassage", ex.getMessage());
-        return "errors/404";
+        return "errors/verificationTokenInvalid";
 
     }
 
