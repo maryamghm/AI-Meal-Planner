@@ -5,52 +5,99 @@
     <title>AI Generated Recipe</title>
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+    <style>
+        body {
+            font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb, #ebedee);
+            color: #333;
+        }
+        h2, h3, h4 {
+            font-weight: 600;
+        }
+        .recipe-card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            background: #fff;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .list-group-item {
+            border: none;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .list-group-item:last-child {
+            border-bottom: none;
+        }
+        .btn {
+            border-radius: 0.75rem;
+            font-weight: 500;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+        }
+    </style>
 </head>
-<body class="container py-4">
+<body class="container py-5">
 
-<h2>AI Generated Recipe</h2>
+<h2 class="text-center mb-5 text-primary">✨ AI Generated Recipe</h2>
 
-<div th:if="${error}">
-    <div class="alert alert-danger" th:text="${error}"></div>
-</div>
+<!-- Error Message -->
+<div th:if="${error}" class="alert alert-danger shadow-sm rounded-3" th:text="${error}"></div>
 
-<div th:if="${aiRecipe != null}">
-    <div class="card mb-3">
-        <div class="card-body">
-            <h3 th:text="${aiRecipe.title}"></h3>
-            <p>
-                <strong>Difficulty:</strong> <span th:text="${aiRecipe.difficulty}"></span><br>
-                <strong>Preparation Time:</strong>
-                <span th:text="${aiRecipe.preparationTimeMinutes}"></span> minutes<br>
-                <strong>Servings:</strong> <span th:text="${aiRecipe.servings}"></span><br>
-                <strong>Categories:</strong>
-                <span th:each="cat,iter : ${aiRecipe.mealCategories}">
-                    <span th:text="${!iter.first ? ', ' : ''} + ${cat}"></span>
-                </span>
-            </p>
-        </div>
-    </div>
+<!-- Recipe Content -->
+<div th:if="${aiRecipe != null}" class="recipe-card p-4 mb-5">
 
-    <h4>Ingredients</h4>
-    <ul class="list-group mb-3">
+    <h3 class="mb-3 text-secondary" th:text="${aiRecipe.title}"></h3>
+
+    <p class="mb-4">
+            <span class="badge bg-info text-dark me-2">
+                Difficulty: <span th:text="${aiRecipe.difficulty}"></span>
+            </span>
+        <span class="badge bg-warning text-dark me-2">
+                ⏱ <span th:text="${aiRecipe.preparationTimeMinutes}"></span> min
+            </span>
+        <span class="badge bg-success me-2">
+                Servings: <span th:text="${aiRecipe.servings}"></span>
+            </span>
+    </p>
+
+    <p class="mb-4">
+        <strong>Categories:</strong>
+        <span class="text-muted" th:each="cat,iter : ${aiRecipe.mealCategories}">
+                <span th:text="${!iter.first ? ', ' : ''} + ${cat}"></span>
+            </span>
+    </p>
+
+    <!-- Ingredients -->
+    <h4 class="mt-4">🛒 Ingredients</h4>
+    <ul class="list-group list-group-flush mb-4">
         <li class="list-group-item"
             th:each="ing : ${aiRecipe.ingredients}">
             <span th:text="${ing.amount}"></span>
             <span th:text="${ing.unitCode}"></span>
             <span th:text="${ing.name}"></span>
-            <span class="text-muted" th:if="${ing.note != null}"
+            <span class="text-muted small" th:if="${ing.note != null}"
                   th:text="'(' + ${ing.note} + ')'"></span>
         </li>
     </ul>
 
-    <h4>Instructions</h4>
-    <ol class="list-group list-group-numbered mb-3">
+    <!-- Instructions -->
+    <h4 class="mt-4">👩‍🍳 Instructions</h4>
+    <ol class="list-group list-group-numbered mb-4">
         <li class="list-group-item"
             th:each="step : ${aiRecipe.instructions}"
             th:text="${step}"></li>
     </ol>
 
-    <form th:action="@{/recipes/save-ai}" method="post" th:object="${aiRecipe}">
+    <!-- Save Form -->
+    <form th:action="@{/recipes/save-ai}" method="post" th:object="${aiRecipe}" class="d-flex gap-3">
         <input type="hidden" th:field="*{title}"/>
         <input type="hidden" th:field="*{difficulty}"/>
         <input type="hidden" th:field="*{preparationTimeMinutes}"/>
@@ -86,8 +133,8 @@
                    th:value="${step}"/>
         </th:block>
 
-        <button class="btn btn-success">Save Recipe</button>
-        <a th:href="@{/recipes/ask-ai}" class="btn btn-secondary">Back</a>
+        <button class="btn btn-success flex-fill">💾 Save Recipe</button>
+        <a th:href="@{/recipes/ask-ai}" class="btn btn-outline-secondary flex-fill">⬅ Back</a>
     </form>
 </div>
 
